@@ -1,0 +1,15 @@
+{
+  "name": "Deblevate's Dream Edtech",
+  "short_name": "Deblevate",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#05020a",
+  "theme_color": "#05020a",
+  "icons": [
+    {
+      "src": "channels4_profile.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
