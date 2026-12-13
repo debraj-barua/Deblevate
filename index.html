@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Deblevate's Dream Edtech | Premium</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#05020a">
     
     <link rel="icon" type="image/jpg" href="channels4_profile.jpg">
     <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css" />
@@ -340,9 +342,24 @@
 
         .materials-section { margin-top: 1.2rem; display: none; width: 100%;}
         .section-heading { display: flex; align-items: center; gap: 8px; font-size: 1rem; font-weight: 800; color: #e2e8f0; margin-bottom: 0.7rem; letter-spacing: 0.5px; }
-        .material-buttons { display: flex; gap: 12px; margin-bottom: 0.7rem;}
+        .material-buttons { display: flex; gap: 12px; margin-bottom: 0.7rem; flex-wrap: wrap; }
         .material-btn { background: transparent; color: #a78bfa; border: 1px solid rgba(147, 51, 234, 0.4); padding: 6px 12px; border-radius: 14px; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.25s; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;}
         .material-btn:hover, .material-btn.active { border-color: var(--accent-green); color: #fff; background: rgba(0, 201, 136, 0.15); }
+        .drive-folder-btn {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(6, 182, 212, 0.18)) !important;
+            border: 1.5px solid var(--accent-green) !important;
+            color: #ffffff !important;
+            padding: 10px 18px !important;
+            border-radius: 12px !important;
+            font-size: 0.9rem !important;
+            box-shadow: 0 4px 15px rgba(0, 201, 136, 0.2);
+        }
+        .drive-folder-btn:hover {
+            background: var(--accent-green) !important;
+            color: #000000 !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 201, 136, 0.45);
+        }
         
         .slide-frame-container { width: 100%; height: 500px; background: #000; border-radius: 12px; overflow: hidden; border: 2px solid rgba(147,51,234,0.3); box-shadow: 0 10px 30px rgba(0,0,0,0.7); display: none; margin-top: 0.8rem;}
         .slide-frame-container iframe { width: 100%; height: 100%; border: none; pointer-events: auto !important; }
@@ -2030,7 +2047,7 @@ const courseData = {
         { title: "ফাংশন ও লেখচিত্র", id: "oYeRl4OQo0Y", sheet: mathSheet },
         { title: "অন্তরীকরণ ওয়ান শট", id: "DKSpBV109fE", sheet: mathSheet },
         { title: "যোগজীকরণ ওয়ান শট ", id: "WXMaW-VdpzA", sheet: mathSheet },
-        { title: "বাস্তব সংখ্যা ও অসমতা ওয়ানশট", id: "6hhbuYeI1cU", sheet: mathSheet },
+        { title: "বাস্তব সংখ্যা ও অসমতা ওয়ানশট", id: "6hhbuYeI1cU", sheet: mathSheet },
         { title: "যোগাশ্রয়ী প্রোগ্রাম ওয়ান শট", id: "C1OAPt1Q26U", sheet: mathSheet },
         { title: "জটিল সংখ্যা ওয়ান শট", id: "yO-qpIO6rQU", sheet: mathSheet },
         { title: "বহুপদী ও বহুপদী সমীকরণ", id: "KBrLO601OVU", sheet: mathSheet },
@@ -2424,22 +2441,39 @@ function setVideo(id, title, sheetLink, vidIndex = 0) {
 
     if(sheetLink && sheetLink.trim() !== "") {
         materialsSection.style.display = "block";
-        if (!id || id.trim() === "") {
-            slideFrameContainer.style.display = "block";
-            toggleSlideBtn.classList.add('active');
-        } else {
+        const isDriveFolder = sheetLink.includes('/folders/');
+
+        if (isDriveFolder) {
+            toggleSlideBtn.style.display = "none";
             slideFrameContainer.style.display = "none";
-            toggleSlideBtn.classList.remove('active');
-        }
+            slideIframe.src = "";
 
-        dlBtn.href = getDirectDownloadLink(sheetLink);
-        if (dlBtn.href.includes('uc?export=download')) {
-            dlBtn.removeAttribute('target');
-        } else {
+            dlBtn.href = sheetLink;
             dlBtn.setAttribute('target', '_blank');
-        }
+            dlBtn.className = "material-btn drive-folder-btn";
+            dlBtn.innerHTML = "📂 Open PDF Drive Folder ↗";
+        } else {
+            toggleSlideBtn.style.display = "inline-flex";
+            dlBtn.className = "material-btn";
+            dlBtn.innerHTML = "⬇ Download PDF";
 
-        slideIframe.src = sheetLink.includes('/view') ? sheetLink.replace('/view', '/preview') : sheetLink;
+            if (!id || id.trim() === "") {
+                slideFrameContainer.style.display = "block";
+                toggleSlideBtn.classList.add('active');
+            } else {
+                slideFrameContainer.style.display = "none";
+                toggleSlideBtn.classList.remove('active');
+            }
+
+            dlBtn.href = getDirectDownloadLink(sheetLink);
+            if (dlBtn.href.includes('uc?export=download')) {
+                dlBtn.removeAttribute('target');
+            } else {
+                dlBtn.setAttribute('target', '_blank');
+            }
+
+            slideIframe.src = sheetLink.includes('/view') ? sheetLink.replace('/view', '/preview') : sheetLink;
+        }
     } else {
         materialsSection.style.display = "none";
         slideIframe.src = "";
@@ -2513,6 +2547,12 @@ document.addEventListener('keydown', (e) => {
         }
     }
 });
+</script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js');
+  }
 </script>
 </body>
 </html>
